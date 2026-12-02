@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#eef1f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0f1d" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Ledgerline — cost of capital, capital budgeting and working capital calculators with live results and charts. Works offline; your data stays on your device.">
+<title>Ledgerline — Financial decision dashboard</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>
+  /* Apply the saved (or system) theme before first paint so there is no flash. */
+  (function () {
+    var t = null; try { t = localStorage.getItem('finsight-theme'); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol><symbol id="i-coins" viewBox="0 0 24 24"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48" /><path d="M15 6h1v4" /><path d="m6.134 14.768.866-.5 2 3.464" /><circle cx="16" cy="8" r="6" /></symbol><symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" /></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4" /><path d="M3 11v-1a4 4 0 0 1 4-4h14" /><path d="m7 22-4-4 4-4" /><path d="M21 13v1a4 4 0 0 1-4 4H3" /></symbol><symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /><path d="M12 7v5l4 2" /></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="M12 5v14" /></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /><path d="M20 2v4" /><path d="M22 4h-4" /><circle cx="4" cy="20" r="2" /></symbol><symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /><rect x="6" y="14" width="12" height="8" rx="1" /></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="m16 9-5.5 5.5L8 12" /></symbol><symbol id="i-bookmark-plus" viewBox="0 0 24 24"><path d="M12 7v6" /><path d="M15 10H9" /><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" /></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol><symbol id="i-undo-2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5" /><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></symbol><symbol id="i-sliders-horizontal" viewBox="0 0 24 24"><path d="M10 5H3" /><path d="M12 19H3" /><path d="M14 3v4" /><path d="M16 17v4" /><path d="M21 12h-9" /><path d="M21 19h-5" /><path d="M21 5h-7" /><path d="M8 10v4" /><path d="M8 12H3" /></symbol><symbol id="i-search-x" viewBox="0 0 24 24"><path d="m13.5 8.5-5 5" /><path d="m8.5 8.5 5 5" /><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></symbol><symbol id="i-file-down" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M12 18v-6" /><path d="m9 15 3 3 3-3" /></symbol><symbol id="i-list-restart" viewBox="0 0 24 24"><path d="M21 5H3" /><path d="M7 12H3" /><path d="M7 19H3" /><path d="M12 18a5 5 0 0 0 9-3 4.5 4.5 0 0 0-4.5-4.5c-1.33 0-2.54.54-3.41 1.41L11 14" /><path d="M11 10v4h4" /></symbol><symbol id="i-git-compare" viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><path d="M11 18H8a2 2 0 0 1-2-2V9"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></symbol></svg>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="shell">
+  <!-- ───────── Sidebar (desktop) / icon rail (tablet) ───────── -->
+  <aside class="sidebar" aria-label="Primary">
+    <a class="brand" href="#overview" aria-label="Ledgerline home">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" class="bm-bg"/><path d="M8 28l8-9 6 5 10-13" fill="none" stroke="#22d3ee" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="11" r="3" fill="#fbbf24"/></svg>
+      <span class="brand-name">Ledgerline</span>
+    </a>
+    <nav class="nav" aria-label="Sections"><a class="nav-item" href="#overview" data-nav="overview" data-module="home"><span class="nav-ico"><svg class="i"><use href="#i-house"/></svg></span><span class="nav-txt">Overview</span></a><p class="nav-label">Models</p><a class="nav-item" href="#capital" data-nav="capital" data-module="capital"><span class="nav-ico"><svg class="i"><use href="#i-coins"/></svg></span><span class="nav-txt">Cost of Capital</span></a><a class="nav-item" href="#budget" data-nav="budget" data-module="budget"><span class="nav-ico"><svg class="i"><use href="#i-chart-column"/></svg></span><span class="nav-txt">Capital Budgeting</span></a><a class="nav-item" href="#working" data-nav="working" data-module="working"><span class="nav-ico"><svg class="i"><use href="#i-repeat"/></svg></span><span class="nav-txt">Working Capital</span></a><p class="nav-label">Analysis</p><a class="nav-item" href="#compare" data-nav="compare" data-module="budget"><span class="nav-ico"><svg class="i"><use href="#i-git-compare"/></svg></span><span class="nav-txt">Project Comparison</span></a><p class="nav-label">Workspace</p><a class="nav-item" href="#history" data-nav="history" data-module="home"><span class="nav-ico"><svg class="i"><use href="#i-history"/></svg></span><span class="nav-txt">Calculation History</span><span class="nav-badge" id="navCount" hidden>0</span></a><a class="nav-item" href="#settings" data-nav="settings" data-module="home"><span class="nav-ico"><svg class="i"><use href="#i-settings"/></svg></span><span class="nav-txt">Settings</span></a></nav>
+    <div class="side-foot"><svg class="i"><use href="#i-shield-check"/></svg><p>Everything is calculated and saved on this device. Nothing is uploaded.</p></div>
+  </aside>
+
+  <div class="content">
+    <header class="topbar">
+      <a class="brand brand-sm" href="#overview" aria-label="Ledgerline home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" class="bm-bg"/><path d="M8 28l8-9 6 5 10-13" fill="none" stroke="#22d3ee" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="11" r="3" fill="#fbbf24"/></svg></a>
+      <div class="top-title"><h1 id="pageTitle" tabindex="-1">Overview</h1><p id="pageSub"></p></div>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to dark theme"><svg class="i i-moon"><use href="#i-moon"/></svg><svg class="i i-sun"><use href="#i-sun"/></svg></button>
+    </header>
+
+    <main id="main">
+
+      <!-- Overview -->
+      <section class="page" id="page-overview" data-module="home" hidden>
+        <div class="page-intro"><p>Latest results from your three models. Figures come from the inputs currently entered in each model; nothing is shown until a model has valid inputs.</p>
+          <div class="page-actions"><button class="btn btn-soft" type="button" id="sampleAll"><svg class="i"><use href="#i-sparkles"/></svg> Fill all with sample data</button></div></div>
+        <div class="kpi-grid" id="kpiGrid"></div>
+        <div class="ov-grid">
+          <section class="card ov-card"><h3>Capital structure</h3><div id="ovCap"></div></section>
+          <section class="card ov-card"><h3>Project cash flows</h3><div id="ovBud"></div></section>
+          <section class="card ov-card"><h3>Cash conversion cycle</h3><div id="ovWc"></div></section>
+          <section class="card ov-card"><h3>Other indicators</h3><dl class="ind" id="ovInd"></dl></section>
+          <section class="card ov-card ov-wide"><h3>Recent activity</h3><ul class="act" id="ovAct"></ul></section>
+        </div>
+      </section>
+
+      <!-- ───────── Cost of capital ───────── -->
+      <section class="page" id="page-capital" data-module="capital" data-view="inputs" hidden>
+        <div class="page-intro">
+          <p>Work out what each source of funding costs, then blend them into one weighted average cost of capital using market-value weights.</p>
+          <div class="page-actions"><button class="btn btn-soft" type="button" data-sample="capital"><svg class="i"><use href="#i-sparkles"/></svg> Load sample data</button><button class="btn btn-quiet" type="button" data-reset="capital"><svg class="i"><use href="#i-rotate-ccw"/></svg> Reset</button></div>
+        </div>
+        <div class="seg ptabs" role="tablist" aria-label="Page sections"><button type="button" role="tab" aria-selected="true" data-ptab="inputs">Inputs</button><button type="button" role="tab" aria-selected="false" data-ptab="results">Results</button><button type="button" role="tab" aria-selected="false" data-ptab="explain">Explanation</button></div>
+        <div class="calc">
+          <form class="card form-card" id="form-capital" novalidate autocomplete="off"></form>
+          <div class="result-wrap"><div class="card result-card" id="result-capital" aria-live="polite"></div></div>
+        </div>
+        <details class="card reference">
+          <summary><span>What does this mean, and which formulas are used?</span><svg class="i"><use href="#i-chevron-down"/></svg></summary>
+          <div class="ref-grid">
+            <div><h4>Cost of equity: dividend growth</h4><code>Ke = D₁ ÷ [P₀ × (1 − f)] + g</code><p>D₁ is next year’s expected dividend, P₀ the current price, g the constant growth rate and f the issue cost (leave at 0 for shares already in issue).</p></div>
+            <div><h4>Cost of equity: CAPM</h4><code>Ke = Rf + β × (Rm − Rf)</code><p>Rf is the risk-free rate, β the beta and Rm the expected market return.</p></div>
+            <div><h4>Preference shares</h4><code>Kp = D ÷ NP</code><p>Irredeemable. NP is net proceeds, issue price × (1 − issue cost). If you enter years to redemption, Kp is the yield that equates NP to the dividends plus redemption value.</p></div>
+            <div><h4>Debt after tax</h4><code>Kd = I × (1 − t) ÷ NP</code><p>Per ₹100 of face value. With years to maturity, Kd is the exact after-tax yield on interest and redemption value.</p></div>
+            <div><h4>Redeemable approximation</h4><code>K ≈ [C + (RV − NP) ÷ n] ÷ [(RV + NP) ÷ 2]</code><p>The classic textbook shortcut, available from the Methods section when your course expects it.</p></div>
+            <div><h4>WACC</h4><code>WACC = Σ (weight × cost)</code><p>Weights are each source’s market value ÷ total market value. Sources left at zero are excluded. The tax shield applies to interest only.</p></div>
+          </div>
+        </details>
+      </section>
+
+      <!-- ───────── Capital budgeting ───────── -->
+      <section class="page" id="page-budget" data-module="budget" data-view="inputs" hidden>
+        <div class="page-intro">
+          <p>Judge a project from its cash flows: how fast it pays back, what it is worth today, and what return it earns.</p>
+          <div class="page-actions"><button class="btn btn-soft" type="button" data-sample="budget"><svg class="i"><use href="#i-sparkles"/></svg> Load sample data</button><button class="btn btn-quiet" type="button" data-reset="budget"><svg class="i"><use href="#i-rotate-ccw"/></svg> Reset</button></div>
+        </div>
+        <div class="seg ptabs" role="tablist" aria-label="Page sections"><button type="button" role="tab" aria-selected="true" data-ptab="inputs">Inputs</button><button type="button" role="tab" aria-selected="false" data-ptab="results">Results</button><button type="button" role="tab" aria-selected="false" data-ptab="explain">Explanation</button></div>
+        <div class="calc">
+          <form class="card form-card" id="form-budget" novalidate autocomplete="off"></form>
+          <div class="result-wrap"><div class="card result-card" id="result-budget" aria-live="polite"></div></div>
+        </div>
+        <details class="card reference">
+          <summary><span>What does this mean, and which formulas are used?</span><svg class="i"><use href="#i-chevron-down"/></svg></summary>
+          <div class="ref-grid">
+            <div><h4>Net present value</h4><code>NPV = −I₀ + Σ CFₜ ÷ (1 + r)ᵗ</code><p>Cash flows fall at year-end. Salvage value is added to the final year. Accept when NPV is positive.</p></div>
+            <div><h4>Internal rate of return</h4><code>0 = −I₀ + Σ CFₜ ÷ (1 + IRR)ᵗ</code><p>Every root is found numerically. Cash flows that change sign more than once can have several IRRs; the calculator tells you when that happens.</p></div>
+            <div><h4>Modified IRR</h4><code>MIRR = (FV of inflows ÷ PV of outflows)^(1/n) − 1</code><p>Uses the discount rate for both financing and reinvestment, so it always gives one answer.</p></div>
+            <div><h4>Payback and discounted payback</h4><code>Years before recovery + unrecovered ÷ next flow</code><p>Interpolates inside the recovery year. The discounted version uses present values. Salvage counts in the final year.</p></div>
+            <div><h4>Profitability index</h4><code>PI = PV of inflows ÷ I₀</code><p>Above 1 means the project returns more than it costs, in present-value terms.</p></div>
+            <div><h4>Accounting rate of return</h4><code>ARR = average profit ÷ average investment</code><p>Average investment is (I₀ + salvage) ÷ 2. If you leave profit blank it is estimated as average cash inflow minus straight-line depreciation, which suits after-tax operating cash flows.</p></div>
+          </div>
+        </details>
+      </section>
+
+      <!-- ───────── Working capital ───────── -->
+      <section class="page" id="page-working" data-module="working" data-view="inputs" hidden>
+        <div class="page-intro">
+          <p>Measure how long cash is locked up in stock and customer credit, and how much of that suppliers finance for you.</p>
+          <div class="page-actions"><button class="btn btn-soft" type="button" data-sample="working"><svg class="i"><use href="#i-sparkles"/></svg> Load sample data</button><button class="btn btn-quiet" type="button" data-reset="working"><svg class="i"><use href="#i-rotate-ccw"/></svg> Reset</button></div>
+        </div>
+        <div class="seg ptabs" role="tablist" aria-label="Page sections"><button type="button" role="tab" aria-selected="true" data-ptab="inputs">Inputs</button><button type="button" role="tab" aria-selected="false" data-ptab="results">Results</button><button type="button" role="tab" aria-selected="false" data-ptab="explain">Explanation</button></div>
+        <div class="calc">
+          <form class="card form-card" id="form-working" novalidate autocomplete="off"></form>
+          <div class="result-wrap"><div class="card result-card" id="result-working" aria-live="polite"></div></div>
+        </div>
+        <details class="card reference">
+          <summary><span>What does this mean, and which formulas are used?</span><svg class="i"><use href="#i-chevron-down"/></svg></summary>
+          <div class="ref-grid">
+            <div><h4>Inventory holding period</h4><code>(Stock ÷ COGS) × days</code><p>Uses total stock ÷ COGS. If you add raw-material consumption and cost of production, each stage is measured on its own base and the three are added.</p></div>
+            <div><h4>Debtors collection period</h4><code>(Receivables ÷ credit sales) × days</code><p>Average days to collect from customers.</p></div>
+            <div><h4>Creditors payment period</h4><code>(Payables ÷ credit purchases) × days</code><p>Average days taken to pay suppliers.</p></div>
+            <div><h4>Operating cycle</h4><code>Inventory period + debtors period</code><p>From buying stock to collecting cash from customers.</p></div>
+            <div><h4>Cash conversion cycle</h4><code>Operating cycle − creditors period</code><p>Days cash is tied up after supplier credit. Negative means suppliers fund the whole cycle.</p></div>
+            <div><h4>Net working capital and ratios</h4><code>NWC = current assets − current liabilities</code><p>Current ratio = CA ÷ CL. Quick ratio = (CA − stock) ÷ CL. Use average balances for the period.</p></div>
+          </div>
+        </details>
+      </section>
+
+      <!-- ───────── History ───────── -->
+      <section class="page" id="page-history" data-module="home" hidden>
+        <div class="page-intro">
+          <p>Results you save are kept in this browser. Reload any set of inputs, or export everything to a spreadsheet.</p>
+          <div class="page-actions"><button class="btn btn-soft" type="button" id="exportCsv"><svg class="i"><use href="#i-download"/></svg> Export CSV</button><button class="btn btn-danger-soft" type="button" id="clearHistory"><svg class="i"><use href="#i-trash-2"/></svg> Delete all</button></div>
+        </div>
+        <div class="seg filters" role="tablist" aria-label="Filter history" id="histFilters"></div>
+        <div id="historyList" class="hist-list"></div>
+      </section>
+    <!-- Project comparison -->
+      <section class="page" id="page-compare" data-module="budget" hidden>
+        <div class="page-intro"><p>Compare capital budgeting projects you saved to history. Every figure is recomputed from the saved inputs; unavailable measures show “—” and are excluded from ranking.</p>
+          <div class="page-actions"><button class="btn btn-soft" type="button" data-cmp-csv><svg class="i"><use href="#i-download"/></svg> Export comparison CSV</button></div></div>
+        <div id="cmpBody"></div>
+      </section>
+
+      <!-- Settings -->
+      <section class="page" id="page-settings" data-module="home" hidden>
+        <div class="page-intro"><p>Appearance and local data. Everything is stored in this browser only.</p></div>
+        <div class="card set-card" id="setBody"></div>
+      </section>
+    </main>
+
+    <footer class="foot"><span>Ledgerline is an educational calculator. Check assumptions against your course material or a qualified adviser before real decisions.</span></footer>
+  </div>
+</div>
+
+<!-- Mobile / tablet bottom navigation -->
+<nav class="tabbar" aria-label="Primary"><a href="#overview" data-nav="overview" data-module="home"><svg class="i"><use href="#i-house"/></svg><span>Overview</span></a><a href="#capital" data-nav="capital" data-module="capital"><svg class="i"><use href="#i-coins"/></svg><span>Capital</span></a><a href="#budget" data-nav="budget" data-module="budget"><svg class="i"><use href="#i-chart-column"/></svg><span>Budgeting</span></a><a href="#working" data-nav="working" data-module="working"><svg class="i"><use href="#i-repeat"/></svg><span>Working</span></a><a href="#compare" data-nav="compare" data-module="budget"><svg class="i"><use href="#i-git-compare"/></svg><span>Compare</span></a><a href="#history" data-nav="history" data-module="home"><svg class="i"><use href="#i-history"/></svg><span>History</span></a><a href="#settings" data-nav="settings" data-module="home"><svg class="i"><use href="#i-settings"/></svg><span>Settings</span></a></nav>
+
+<button class="result-peek" id="peek" type="button" hidden><span class="pk-l"></span><b class="pk-v num"></b><svg class="i"><use href="#i-chevron-down"/></svg></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="confirm" aria-labelledby="cfTitle">
+  <form method="dialog">
+    <h3 id="cfTitle"></h3><p id="cfText"></p>
+    <div class="dlg-actions"><button class="btn btn-quiet" value="cancel">Cancel</button><button class="btn btn-danger" value="ok" id="cfOk">Delete</button></div>
+  </form>
+</dialog>
+
+<script src="js/finance.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

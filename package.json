@@ -1,0 +1,8 @@
+{
+  "name": "ledgerline",
+  "version": "1.0.0",
+  "description": "Ledgerline — cost of capital, capital budgeting and working capital dashboard (static site)",
+  "license": "MIT",
+  "private": true,
+  "scripts": { "test": "node tests/finance.test.js", "start": "python3 -m http.server 8080" }
+}
